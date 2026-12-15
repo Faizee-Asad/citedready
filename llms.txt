@@ -1,0 +1,5 @@
+# CitedReady
+> Free AI search visibility checker and done-for-you AEO/GEO fix packs for indie tools and small businesses.
+
+## Key pages
+- [Homepage](https://faizee-asad.github.io/citedready/): free checker, pricing (Mini Audit ₹999/$19, Full Fix Pack ₹2,999/$49), FAQ

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CitedReady — Can ChatGPT cite your website? Free AI visibility check</title>
+<meta name="description" content="Free 60-second AI search visibility check: AI crawler access, llms.txt, schema and quotable-page fixes for indie tools and small businesses. No subscription.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CitedReady","applicationCategory":"SEO Tool","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free AI search visibility checker and done-for-you AEO/GEO fix packs."}</script>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f8fafc;color:#0f2040}
+.wrap{max-width:860px;margin:auto;padding:48px 20px}
+h1{font-size:2.6rem;line-height:1.1} .accent{color:#2563eb}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 4px 24px rgba(15,32,64,.06)}
+input{width:70%;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font-size:1rem}
+button{background:#2563eb;color:#fff;border:0;padding:14px 22px;border-radius:10px;font-size:1rem;cursor:pointer}
+pre{background:#0f2040;color:#e0f2fe;padding:16px;border-radius:10px;overflow:auto;white-space:pre-wrap}
+.price{font-size:1.6rem;font-weight:700}.muted{color:#64748b}
+a{color:#2563eb}
+</style></head><body><div class="wrap">
+<h1>Can ChatGPT <span class="accent">cite your website?</span></h1>
+<p>Most sites are invisible to AI search because of fixable blockers — a robots.txt
+line, missing schema, pages AI can't quote. Generate your free check pack below,
+then get the exact fixes done for you. No subscription, no ranking guarantees.</p>
+
+<div class="card"><h2>Free 60-second check</h2>
+<input id="url" placeholder="https://yourwebsite.com" aria-label="Your website URL">
+<button onclick="run()">Run my free check</button>
+<div id="out"></div></div>
+
+<div class="card"><h2>Done-for-you fix packs</h2>
+<p><span class="price">Mini Audit ₹999 / $19</span> — 10 pages, ranked fix list,
+copy-paste schema + llms.txt, 48-hour delivery.</p>
+<p><span class="price">Full Fix Pack ₹2,999 / $49</span> — 25 pages, 10 buyer-prompt
+citation test (ChatGPT / Perplexity / Gemini), PR-ready fix files, free re-scan.</p>
+<p class="muted">Proof: we took our own directory from SEO/AEO/GEO 64 to 100 in one
+day — <a href="https://utilzyhub.com/blog/seo-aeo-geo-score-64-to-100-case-study/">read the case study</a>.
+Request an audit via <a href="https://github.com/Faizee-Asad">GitHub</a>.</p></div>
+
+<div class="card"><h2>FAQ</h2>
+<p><b>Will this guarantee ChatGPT mentions me?</b> No — nobody can. It removes the
+technical reasons AI can't cite you and makes your pages easy to quote.</p>
+<p><b>Do I need llms.txt?</b> Not a confirmed ranking requirement; it's a cheap
+machine-readable map, included correctly formatted.</p></div>
+</div>
+<script>
+function run(){
+ let u=document.getElementById('url').value.trim();
+ if(!u){alert('Enter your website URL first');return}
+ if(!/^https?:\/\//i.test(u))u='https://'+u;
+ let host;try{host=new URL(u).hostname}catch(e){alert('That URL looks invalid');return}
+ const robots=`# Paste into https://${host}/robots.txt (keep your existing rules)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://${host}/sitemap.xml`;
+ const llms=`# ${host}
+> One-line description of what ${host} does and who it is for.
+
+## Key pages
+- [Homepage](https://${host}/): what it is
+- [Pricing](https://${host}/pricing): plans and prices
+- [Docs/Blog](https://${host}/blog): guides and answers`;
+ document.getElementById('out').innerHTML=`
+ <h3>Your check pack for ${host}</h3>
+ <ol>
+ <li>Open <a target="_blank" href="https://${host}/robots.txt">your robots.txt</a> — if OAI-SearchBot or PerplexityBot is disallowed, AI search cannot cite you. Fix:</li></ol>
+ <pre>${robots}</pre>
+ <ol start="2"><li>Open <a target="_blank" href="https://${host}/llms.txt">your llms.txt</a> — 404 or an HTML page means AI agents get no map of your site. Starter file:</li>
+ <li>Check your homepage title answers "what is this, for whom" in under 60 characters, and each key page opens with a direct 1–2 sentence answer.</li>
+ <li>Add Organization + FAQPage schema with the same name/description everywhere.</li>
+ <li>Verify the site in Bing Webmaster Tools and submit your sitemap (ChatGPT search uses Bing signals).</li></ol>
+ <pre>${llms}</pre>
+ <p>Want this audited page-by-page with the fixes written for you?
+ Mini Audit ₹999/$19, 48 hours — <a href="https://github.com/Faizee-Asad">request via GitHub</a>.</p>`;
+}
+</script></body></html>
